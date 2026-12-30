@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UTM Link Builder & Acquisition Channel Tracker</title>
+  <meta name="description" content="Build UTM campaign links for social media, Google Business Profile and newsletters, and see which channel brings new clients.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap">
+    <h1>UTM Link Builder</h1>
+    <p>Create trackable links for Instagram, Facebook, Google Business Profile and newsletters, so you know which channel brings new clients.</p>
+  </header>
+  <main class="wrap grid">
+    <section class="panel">
+      <h2>1. Build a link</h2>
+      <form id="utmForm">
+        <label>Website URL<input id="url" type="url" placeholder="https://example.com/booking" required></label>
+        <label>Channel (utm_source)
+          <select id="source">
+            <option value="instagram">Instagram</option>
+            <option value="facebook">Facebook</option>
+            <option value="google_business_profile">Google Business Profile</option>
+            <option value="newsletter">Newsletter (Mailchimp)</option>
+            <option value="tiktok">TikTok</option>
+            <option value="other">Other…</option>
+          </select>
+        </label>
+        <label id="otherWrap" hidden>Custom source<input id="other" placeholder="e.g. flyer"></label>
+        <label>Medium (utm_medium)
+          <select id="medium">
+            <option value="social">social</option>
+            <option value="organic">organic</option>
+            <option value="email">email</option>
+            <option value="paid">paid</option>
+            <option value="qr">qr (printed poster)</option>
+          </select>
+        </label>
+        <label>Campaign (utm_campaign)<input id="campaign" placeholder="january-new-patients" required></label>
+        <label>Content (utm_content, optional)<input id="content" placeholder="reel-back-pain"></label>
+        <button type="submit">Create link</button>
+      </form>
+      <div id="result" hidden>
+        <code id="link"></code>
+        <div class="row">
+          <button id="copy" type="button">Copy</button>
+          <a id="qr" target="_blank" rel="noopener">QR code</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Log new clients by channel</h2>
+      <p class="hint">Each time a new client says how they found you, add one here. Data stays in your browser.</p>
+      <form id="leadForm" class="row">
+        <select id="leadSource"></select>
+        <button type="submit">+ New client</button>
+      </form>
+      <div id="chart" role="img" aria-label="New clients by channel"></div>
+      <div class="row">
+        <button id="csv" type="button" class="ghost">Export CSV</button>
+        <button id="reset" type="button" class="ghost">Reset</button>
+      </div>
+      <h3>Saved links</h3>
+      <ul id="history"></ul>
+    </section>
+  </main>
+  <footer class="wrap">Portfolio project by Golnaz Mahdavikhah, built with AI assistance (Claude). No data leaves your browser.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
